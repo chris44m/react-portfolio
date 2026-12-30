@@ -71,9 +71,10 @@ const ConcurrencyDemo = () => {
                         <li
                             key={`${scenarioId}-${mode}-${index}`}
                             className={`demo-step lane-${step.who} ${step.tone ?? ''} ${index < shown ? '' : 'pending'}`}
+                            style={{ gridRow: index + 1 }}
                         >
                             <small>{scenario.carriles[step.who]}</small>
-                            <code>{step.code}</code>
+                            <code>{index + 1}. {step.code}</code>
                             <span>{step.note}</span>
                         </li>
                     ))}
