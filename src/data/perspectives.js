@@ -27,7 +27,7 @@ export const perspectives = {
         puntos: [
             'Backend: ASP.NET Core, Entity Framework Core, JWT y Swagger/OpenAPI.',
             'Frontend: React, TypeScript, Vite y Tailwind CSS.',
-            'Datos y despliegue: SQL Server, PostgreSQL y Docker. Aprendiendo AWS.',
+            'Datos y despliegue: SQL Server, PostgreSQL y Docker. Cursando AWS Cloud Practitioner.',
         ],
         accion: { texto: 'Ver mi GitHub', url: profile.contacto.github },
     },

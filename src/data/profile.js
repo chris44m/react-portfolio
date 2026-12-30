@@ -14,7 +14,7 @@ export const profile = {
         basesDeDatos: ['SQL Server', 'PostgreSQL'],
         herramientas: ['Git', 'Docker', 'GitHub Actions', 'IIS', 'Postman', 'Swagger/OpenAPI', 'Jira', 'n8n'],
     },
-    aprendiendo: ['AWS'],
+    aprendiendo: ['AWS Cloud Practitioner (curso)'],
     idiomas: [
         { idioma: 'Español', nivel: 'Nativo' },
         { idioma: 'Inglés', nivel: 'C1' },

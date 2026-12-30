@@ -5,7 +5,7 @@ export const restaurantCase = {
         { etiqueta: 'rol', valor: 'Único desarrollador' },
         { etiqueta: 'estado', valor: 'En uso diario' },
         { etiqueta: 'periodo', valor: '2025 – 2026' },
-        { etiqueta: 'pruebas', valor: '84 automatizadas' },
+        { etiqueta: 'pruebas', valor: '84 en el backend' },
     ],
     contexto: [
         'Un restaurante necesita que varias personas trabajen sobre los mismos datos a la vez: el mozo toma el pedido desde su celular, cocina lo ve en pantalla y caja lo cobra en una tablet con impresora térmica.',
@@ -98,8 +98,9 @@ export const restaurantCase = {
         },
     ],
     calidad: [
-        '84 pruebas automatizadas sobre una base PostgreSQL real, no simulada.',
+        'En el backend, 84 pruebas automatizadas sobre una base PostgreSQL real, no simulada.',
         'Cubren fórmulas de dinero, turnos, cobros simultáneos, sueldos y asistencia.',
+        'En el frontend, pruebas con Vitest que corren en GitHub Actions.',
         'En producción, cada migración se revisa y se ejecuta a mano antes del despliegue.',
     ],
     siguiente: [

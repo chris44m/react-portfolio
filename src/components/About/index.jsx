@@ -32,7 +32,7 @@ const About = () => {
                         Como freelance diseñé y desarrollé por mi cuenta un sistema para restaurantes que hoy se usa todos los días (<Link to='/proyectos/restaurantes'>ver el caso de estudio</Link>). También automaticé la atención al cliente de un hotel con n8n.
                     </p>
                     <p>
-                        Me gusta entender un sistema complejo antes de tocarlo, y que los datos cuadren. Uso herramientas de IA como Claude Code y OpenCode, y reviso y valido el código que generan. Actualmente estoy terminando un curso de AWS.
+                        Me gusta entender un sistema complejo antes de tocarlo, y que los datos cuadren. Uso herramientas de IA como Claude Code y OpenCode, y reviso y valido el código que generan. Actualmente estoy terminando el curso AWS Cloud Practitioner.
                     </p>
                 </div>
 
