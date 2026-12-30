@@ -31,6 +31,7 @@ const Navbar = () => {
     }, [pathname])
 
     const close = () => setOpen(false)
+    const current = pathname.startsWith('/proyectos/') ? 'proyectos' : pathname === '/' ? active : null
 
     return (
         <header className='navbar'>
@@ -53,7 +54,7 @@ const Navbar = () => {
                         <li key={id}>
                             <Link
                                 to={`/#${id}`}
-                                className={pathname === '/' && active === id ? 'active' : ''}
+                                className={current === id ? 'active' : ''}
                                 onClick={close}
                             >
                                 {label}

@@ -4,7 +4,9 @@ const pad = (text, size) => text.padEnd(size, ' ')
 
 export const sections = ['sobre-mi', 'proyectos', 'contacto']
 
-export const commandNames = ['help', 'whoami', 'stack', 'experiencia', 'proyectos', 'contacto', 'ir', 'cv', 'curl', 'clear']
+export const cases = { restaurantes: '/proyectos/restaurantes' }
+
+export const commandNames = ['help', 'whoami', 'stack', 'experiencia', 'proyectos', 'caso', 'contacto', 'ir', 'cv', 'curl', 'clear']
 
 const helpRows = [
     ['help', 'lista los comandos'],
@@ -12,6 +14,7 @@ const helpRows = [
     ['stack', 'stack completo por categoría'],
     ['experiencia', 'empresas, cargos y fechas'],
     ['proyectos', 'proyectos y su stack'],
+    ['caso <nombre>', 'caso de estudio: restaurantes'],
     ['contacto', 'correo, LinkedIn y GitHub'],
     ['ir <sección>', 'sobre-mi · proyectos · contacto'],
     ['cv', 'abre la página del CV'],
@@ -90,6 +93,13 @@ export const runCommand = (input, data) => {
                     [segment('→ escribe "ir proyectos" para ver el detalle', 'muted')],
                 ],
             }
+        case 'caso': {
+            const target = (args[0] ?? '').toLowerCase()
+            if (!Object.hasOwn(cases, target)) {
+                return { lines: [[segment(`uso: caso <${Object.keys(cases).join(' | ')}>`, 'error')]] }
+            }
+            return { lines: [[segment(`→ abriendo ${cases[target]}`, 'muted')]], action: { type: 'navigate', to: cases[target] } }
+        }
         case 'contacto': {
             const { email, linkedin, github } = data.contacto
             return {
@@ -125,7 +135,11 @@ export const complete = (input) => {
         const matches = sections.filter((section) => section.startsWith(value.slice(3)))
         return matches.length === 1 ? `ir ${matches[0]}` : input
     }
+    if (value.startsWith('caso ')) {
+        const matches = Object.keys(cases).filter((name) => name.startsWith(value.slice(5)))
+        return matches.length === 1 ? `caso ${matches[0]}` : input
+    }
     const matches = commandNames.filter((name) => name.startsWith(value))
     if (matches.length !== 1) return input
-    return matches[0] === 'ir' ? 'ir ' : matches[0]
+    return ['ir', 'caso'].includes(matches[0]) ? `${matches[0]} ` : matches[0]
 }

@@ -1,4 +1,5 @@
 import './index.scss'
+import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { faLock } from '@fortawesome/free-solid-svg-icons'
@@ -20,6 +21,9 @@ const Projects = () => {
                                 <li key={tag} className='tag'>{tag}</li>
                             ))}
                         </ul>
+                        {project.caso && (
+                            <Link className='btn btn-primary project-case' to={project.caso}>Ver caso de estudio</Link>
+                        )}
                         {project.repo ? (
                             <a className='project-link' href={project.repo} target='_blank' rel='noreferrer'>
                                 <FontAwesomeIcon icon={faGithub} /> Ver código
