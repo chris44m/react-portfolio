@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './index.scss'
 import dotnetIcon from 'devicon/icons/dotnetcore/dotnetcore-original.svg'
 import reactIcon from 'devicon/icons/react/react-original.svg'
@@ -22,16 +23,16 @@ const About = () => {
             <div className='about-grid'>
                 <div className='about-text'>
                     <p>
-                        Soy Ingeniero de Computación y Sistemas por la Universidad San Martín de Porres y trabajo como desarrollador backend y full stack. Me especializo en .NET, ASP.NET Core, APIs REST, SQL Server y PostgreSQL.
+                        Soy ingeniero de software en Arequipa, especializado en backend con .NET, SQL Server y PostgreSQL. También construyo la interfaz con React cuando el proyecto lo necesita.
                     </p>
                     <p>
-                        En WebControl Systems desarrollo y mantengo aplicaciones web en .NET con arquitectura MVC y principios SOLID, y participo en la migración de sistemas legados en ASP Clásico hacia .NET, optimizando consultas y procedimientos almacenados en SQL Server. Antes, en ALBIZIM, construí APIs y servicios backend en C# con integraciones REST y SOAP.
+                        En WebControl Systems desarrollo y mantengo aplicaciones web, y participo en la migración de sistemas en ASP Clásico hacia .NET. Ahí optimizo consultas y procedimientos almacenados en SQL Server. Antes construí APIs e integraciones REST y SOAP en ALBIZIM, y un sistema de reservas en Santa Ursula.
                     </p>
                     <p>
-                        Como freelance diseñé y construí por mi cuenta un sistema de gestión para restaurantes con backend en ASP.NET Core, Entity Framework Core, PostgreSQL y autenticación JWT, y frontend en React, TypeScript y Tailwind CSS, desplegado con Docker en Railway y en Vercel.
+                        Como freelance diseñé y desarrollé por mi cuenta un sistema para restaurantes que hoy se usa todos los días, y automaticé la atención al cliente de un hotel con n8n. <Link to='/proyectos/restaurantes'>Ver el caso de estudio →</Link>
                     </p>
                     <p>
-                        Trabajo también con herramientas de desarrollo asistido por IA como Claude Code y OpenCode, revisando y validando siempre el código con foco en calidad, seguridad y confiabilidad. Me gusta analizar sistemas complejos y convertir requerimientos de negocio en soluciones técnicas sólidas.
+                        Me gusta entender un sistema complejo antes de tocarlo, y que los datos cuadren. Uso herramientas de IA como Claude Code y OpenCode, y reviso y valido el código que generan. Actualmente estoy terminando un curso de AWS.
                     </p>
                 </div>
 

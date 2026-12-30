@@ -10,7 +10,7 @@ Portafolio personal de **Christian Arias**, Software Engineer en Arequipa, Perú
 
 - **Inicio:** presentación con un explorador que consulta en vivo la API del portafolio (ver abajo).
 - **Sobre mí:** experiencia y enfoque, con un cubo 3D de las tecnologías principales.
-- **Proyectos:** sistema de gestión para restaurantes, HNCASE (central de esterilización) y sistema de reservas Santa Ursula.
+- **Proyectos:** sistema de gestión para restaurantes, automatización de atención al cliente para un hotel, HNCASE (central de esterilización) y sistema de reservas Santa Ursula.
 - **Caso de estudio** (`/proyectos/restaurantes`): arquitectura interactiva, decisiones técnicas y una simulación de cobros concurrentes.
 - **Contacto:** formulario con envío por EmailJS y enlaces a correo, LinkedIn, GitHub y WhatsApp.
 - **CV:** visor del currículum en PDF con descarga en español e inglés.

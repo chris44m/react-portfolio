@@ -2,7 +2,7 @@
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
     gap: 24px;
 }
 
@@ -83,7 +83,7 @@
     }
 }
 
-@media screen and (max-width: $bp-sm) {
+@media screen and (max-width: $bp-md) {
     .projects-grid {
         grid-template-columns: minmax(0, 1fr);
     }

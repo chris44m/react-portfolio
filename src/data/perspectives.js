@@ -7,7 +7,7 @@ export const perspectives = {
         puntos: [
             'Especializado en .NET, SQL Server, PostgreSQL y React.',
             'Ingeniero de Computación y Sistemas, Universidad San Martín de Porres.',
-            `${profile.ubicacion} · Inglés B2${profile.disponible ? ' · Disponible' : ''}.`,
+            `${profile.ubicacion} · Inglés C1${profile.disponible ? ' · Disponible' : ''}.`,
         ],
         accion: { texto: 'Ver mi CV', url: `${siteUrl}/cv` },
     },
@@ -27,7 +27,7 @@ export const perspectives = {
         puntos: [
             'Backend: ASP.NET Core, Entity Framework Core, JWT y Swagger/OpenAPI.',
             'Frontend: React, TypeScript, Vite y Tailwind CSS.',
-            'Datos y despliegue: SQL Server, PostgreSQL y Docker.',
+            'Datos y despliegue: SQL Server, PostgreSQL y Docker. Aprendiendo AWS.',
         ],
         accion: { texto: 'Ver mi GitHub', url: profile.contacto.github },
     },
@@ -37,7 +37,7 @@ export const perspectives = {
         puntos: [
             'Me encargo de todo: base de datos, backend, pantallas y publicación.',
             'Conecto sistemas que ya usas mediante integraciones.',
-            'También desarrollé un sistema web de reservas de habitaciones y servicios.',
+            'También automaticé la atención por correo y WhatsApp de un hotel.',
         ],
         accion: { texto: 'Cuéntame qué necesitas', url: `${siteUrl}/#contacto` },
     },

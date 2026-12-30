@@ -105,6 +105,5 @@ export const restaurantCase = {
     siguiente: [
         'Juntar y dividir cuentas.',
         'Atender a varios restaurantes desde un mismo despliegue.',
-        'Pruebas automatizadas también en el frontend.',
     ],
 }

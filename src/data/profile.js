@@ -9,11 +9,16 @@ export const profile = {
     stackPrincipal: ['.NET', 'SQL Server', 'PostgreSQL', 'React'],
     stack: {
         lenguajes: ['C#', 'JavaScript', 'TypeScript', 'SQL'],
-        backend: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'REST APIs', 'JWT'],
-        frontend: ['React', 'TypeScript', 'Blazor', 'Tailwind CSS', 'Vite'],
+        backend: ['.NET', 'ASP.NET Core', 'ASP.NET MVC', 'Entity Framework Core', 'Dapper', 'LINQ', 'REST APIs', 'SOAP', 'JWT'],
+        frontend: ['React', 'TypeScript', 'Blazor', 'Razor', 'jQuery', 'Knockout.js', 'Tailwind CSS', 'Vite'],
         basesDeDatos: ['SQL Server', 'PostgreSQL'],
-        herramientas: ['Git', 'Docker', 'Postman', 'Swagger/OpenAPI'],
+        herramientas: ['Git', 'Docker', 'GitHub Actions', 'IIS', 'Postman', 'Swagger/OpenAPI', 'Jira', 'n8n'],
     },
+    aprendiendo: ['AWS'],
+    idiomas: [
+        { idioma: 'Español', nivel: 'Nativo' },
+        { idioma: 'Inglés', nivel: 'C1' },
+    ],
     experiencia: [
         { empresa: 'WebControl Systems', cargo: 'Desarrollador Web', desde: '2024-12', hasta: null },
         { empresa: 'ALBIZIM', cargo: 'Desarrollador Back-end', desde: '2023-09', hasta: '2024-08' },
@@ -29,6 +34,15 @@ export const profile = {
             stack: ['ASP.NET Core', '.NET 8', 'EF Core', 'PostgreSQL', 'JWT', 'Swagger', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker'],
             repo: null,
             caso: '/proyectos/restaurantes',
+        },
+        {
+            nombre: 'Automatización de Atención al Cliente para un Hotel',
+            tipo: 'Freelance · Automatización',
+            periodo: '2024',
+            descripcion: 'Flujo en n8n que clasifica los correos entrantes y prepara borradores de respuesta a partir de plantillas, y un chatbot de WhatsApp por menús para consultar tarifas, disponibilidad y reservas.',
+            destacado: 'El personal revisa cada borrador de correo antes de enviarlo.',
+            stack: ['n8n', 'WhatsApp', 'Chatbot'],
+            repo: null,
         },
         {
             nombre: 'HNCASE — Central de Esterilización',
@@ -67,6 +81,8 @@ export const apiProfile = {
     disponible: profile.disponible,
     stackPrincipal: profile.stackPrincipal,
     stack: profile.stack,
+    aprendiendo: profile.aprendiendo,
+    idiomas: profile.idiomas,
     experiencia: profile.experiencia,
     proyectos: profile.proyectos.map(({ nombre, tipo, periodo, descripcion, stack, repo }) => ({
         nombre,
