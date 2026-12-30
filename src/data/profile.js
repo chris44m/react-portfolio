@@ -1,7 +1,7 @@
 import { pagePath } from '../i18n/routes.js'
 import { profileEn } from './profile.en.js'
 
-export const siteUrl = 'https://react-portfolio-gamma-three.vercel.app'
+export const siteUrl = 'https://christian-arias-portfolio.vercel.app'
 
 export const profile = {
     nombre: 'Christian Arias',

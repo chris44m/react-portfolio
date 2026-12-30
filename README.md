@@ -2,7 +2,7 @@
 
 Portafolio personal de **Christian Arias**, Software Engineer en Arequipa, Perú. Desarrollador backend y full stack con .NET, ASP.NET Core, SQL Server, PostgreSQL y React.
 
-**Sitio:** https://react-portfolio-gamma-three.vercel.app · **English:** https://react-portfolio-gamma-three.vercel.app/en
+**Sitio:** https://christian-arias-portfolio.vercel.app · **English:** https://christian-arias-portfolio.vercel.app/en
 
 ![Vista previa del portafolio](public/og-image.png)
 
@@ -39,7 +39,7 @@ Si no hay conexión, usa los datos locales y lo indica.
 ## API
 
 ```bash
-curl https://react-portfolio-gamma-three.vercel.app/api/christian
+curl https://christian-arias-portfolio.vercel.app/api/christian
 ```
 
 | Endpoint | Parámetro opcional | Respuesta |
