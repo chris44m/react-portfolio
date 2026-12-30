@@ -2,7 +2,7 @@
 
 Portafolio personal de **Christian Arias**, Software Engineer en Arequipa, Perú. Desarrollador backend y full stack con .NET, ASP.NET Core, SQL Server, PostgreSQL y React.
 
-**Sitio:** https://react-portfolio-gamma-three.vercel.app
+**Sitio:** https://react-portfolio-gamma-three.vercel.app · **English:** https://react-portfolio-gamma-three.vercel.app/en
 
 ![Vista previa del portafolio](public/og-image.png)
 
@@ -14,6 +14,18 @@ Portafolio personal de **Christian Arias**, Software Engineer en Arequipa, Perú
 - **Caso de estudio** (`/proyectos/restaurantes`): arquitectura interactiva, decisiones técnicas y una simulación de cobros concurrentes.
 - **Contacto:** formulario con envío por EmailJS y enlaces a correo, LinkedIn, GitHub y WhatsApp.
 - **CV:** visor del currículum en PDF con descarga en español e inglés.
+
+## Idiomas
+
+El sitio está en español (`/`) e inglés (`/en`). El botón `ES / EN` del menú abre la misma página en el otro idioma.
+
+| Página | Español | Inglés |
+|---|---|---|
+| Inicio | `/` | `/en` |
+| Caso de estudio | `/proyectos/restaurantes` | `/en/projects/restaurants` |
+| CV | `/cv` | `/en/cv` |
+
+El build genera un HTML por página e idioma con su título, descripción e imagen para compartir.
 
 ## Explorador de API
 
@@ -35,6 +47,8 @@ curl https://react-portfolio-gamma-three.vercel.app/api/christian
 | `GET /api/christian` | `para`: `reclutador`, `lider-tecnico`, `desarrollador` o `cliente` | Perfil completo, o un resumen según quién lee |
 | `GET /api/experiencia` | — | Empresas, cargos y fechas |
 | `GET /api/proyectos` | `stack`: nombre de una tecnología | Proyectos, filtrados si se indica |
+
+Todos los endpoints aceptan `lang=en` para recibir los textos en inglés. Los nombres de los campos no cambian.
 
 | Código | Cuándo |
 |---|---|
@@ -92,6 +106,7 @@ src/
 │   ├── Contact/     Formulario y enlaces de contacto
 │   └── Resume/      Visor del CV
 ├── data/            Datos del perfil (fuente única para el sitio y la API)
+├── i18n/            Rutas, textos de la interfaz y metadatos por idioma
 └── styles/          Variables de diseño y estilos globales
 api/
 ├── christian.js     GET /api/christian
