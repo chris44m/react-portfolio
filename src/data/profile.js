@@ -24,10 +24,11 @@ export const profile = {
             nombre: 'Sistema de Gestión para Restaurantes',
             tipo: 'Freelance · Full Stack',
             periodo: '2025 – 2026',
-            descripcion: 'Sistema completo para restaurantes: mesas y pedidos, menú e inventario con descuento automático de stock y costeo por recetas, caja con arqueo diario, planillas, dashboard de rentabilidad, facturación electrónica SUNAT e impresión de tickets térmicos.',
+            descripcion: 'Sistema completo para restaurantes: mesas y pedidos, menú e inventario con descuento automático de stock y costeo por recetas, caja con arqueo diario, planillas, dashboard de rentabilidad, impresión de tickets térmicos e integración con facturación electrónica SUNAT (en ambiente de pruebas).',
             destacado: 'Flujo transaccional de cierre de pedidos con actualización atómica de stock para evitar condiciones de carrera en pedidos concurrentes.',
             stack: ['ASP.NET Core', '.NET 8', 'EF Core', 'PostgreSQL', 'JWT', 'Swagger', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker'],
             repo: null,
+            caso: '/proyectos/restaurantes',
         },
         {
             nombre: 'HNCASE — Central de Esterilización',
