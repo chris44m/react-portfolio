@@ -69,7 +69,7 @@ const ApiExplorer = () => {
         <div className='api' role='region' aria-label='Explorador de la API de Christian Arias'>
             <div className='api-bar'>
                 <strong>API · Christian Arias</strong>
-                <span>respuestas reales</span>
+                <span>{response?.local ? 'datos locales' : 'respuestas reales'}</span>
             </div>
 
             <ul className='api-endpoints'>
@@ -115,7 +115,7 @@ const ApiExplorer = () => {
                     {response && !response.local && (
                         <><span className={ok ? 'ok' : 'fail'}>{response.status}</span> · {response.ms} ms</>
                     )}
-                    {response?.local && 'sin conexión · datos locales'}
+                    {response?.local && 'sin conexión'}
                 </p>
                 <div className='api-views' role='group' aria-label='Formato de la respuesta'>
                     {views.map(({ id, label }) => (
