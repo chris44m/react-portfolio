@@ -8,51 +8,43 @@ Portafolio personal de **Christian Arias**, Software Engineer en Arequipa, Perú
 
 ## Secciones
 
-- **Inicio:** presentación con una terminal interactiva que consulta en vivo `GET /api/christian` y acepta comandos (ver abajo).
+- **Inicio:** presentación con un explorador que consulta en vivo la API del portafolio (ver abajo).
 - **Sobre mí:** experiencia y enfoque, con un cubo 3D de las tecnologías principales.
 - **Proyectos:** sistema de gestión para restaurantes, HNCASE (central de esterilización) y sistema de reservas Santa Ursula.
 - **Caso de estudio** (`/proyectos/restaurantes`): arquitectura interactiva, decisiones técnicas y una simulación de cobros concurrentes.
 - **Contacto:** formulario con envío por EmailJS y enlaces a correo, LinkedIn, GitHub y WhatsApp.
 - **CV:** visor del currículum en PDF con descarga en español e inglés.
 
-## Terminal interactiva
+## Explorador de API
 
-Al terminar la animación inicial, la terminal de la portada acepta comandos:
+La portada consulta los endpoints reales del sitio y muestra cada respuesta como texto (**Vista**), **JSON** o comando **cURL**.
 
-| Comando | Qué hace |
-|---|---|
-| `help` | Lista los comandos |
-| `whoami` | Nombre, título y rol |
-| `stack` | Stack completo por categoría |
-| `experiencia` | Empresas, cargos y fechas |
-| `proyectos` | Proyectos y su stack |
-| `caso restaurantes` | Abre el caso de estudio |
-| `contacto` | Correo, LinkedIn y GitHub |
-| `ir <sección>` | Navega a `sobre-mi`, `proyectos` o `contacto` |
-| `cv` | Abre la página del CV |
-| `curl` | Consulta `GET /api/christian` y muestra el JSON completo |
-| `clear` | Limpia la terminal |
+- **¿Quién me visita?** adapta la presentación para reclutador, líder técnico, desarrollador o cliente.
+- **¿Puedes romperla?** envía peticiones inválidas y muestra los errores que devuelve la API.
 
-Soporta historial con ↑ / ↓ y autocompletado con Tab. En celular hay botones de comandos rápidos.
+Si no hay conexión, usa los datos locales y lo indica.
 
 ## API
-
-El perfil también está disponible como JSON en un endpoint público (función serverless de Vercel):
 
 ```bash
 curl https://react-portfolio-gamma-three.vercel.app/api/christian
 ```
 
-| | |
+| Endpoint | Parámetro opcional | Respuesta |
+|---|---|---|
+| `GET /api/christian` | `para`: `reclutador`, `lider-tecnico`, `desarrollador` o `cliente` | Perfil completo, o un resumen según quién lee |
+| `GET /api/experiencia` | — | Empresas, cargos y fechas |
+| `GET /api/proyectos` | `stack`: nombre de una tecnología | Proyectos, filtrados si se indica |
+
+| Código | Cuándo |
 |---|---|
-| Método | `GET` (otros métodos responden `405`) |
-| Formato | `application/json` con sangría |
-| CORS | Abierto (`Access-Control-Allow-Origin: *`) |
-| Caché | 1 hora en la CDN de Vercel |
+| `400` | El parámetro no es válido |
+| `404` | La ruta no existe |
+| `405` | El método no es `GET` |
 
-Campos: `nombre`, `titulo`, `rol`, `ubicacion`, `disponible`, `stackPrincipal`, `stack`, `experiencia`, `proyectos`, `contacto`, `cv` y `sitio`.
+Las respuestas son `application/json` con CORS abierto. Las correctas se guardan 1 hora en la CDN de Vercel.
 
-Los datos salen de `src/data/profile.js`, la misma fuente que usan las secciones del sitio. En desarrollo, el endpoint responde en `http://localhost:3000/api/christian`.
+Los datos salen de `src/data/`, la misma fuente que usan las secciones del sitio. En desarrollo, la API responde en `http://localhost:3000/api`.
 
 ## Stack
 
@@ -92,7 +84,8 @@ src/
 ├── components/
 │   ├── Navbar/      Barra superior con navegación por secciones
 │   ├── Main/        Página única que compone las secciones
-│   ├── Home/        Portada y terminal animada
+│   ├── Home/        Portada
+│   ├── ApiExplorer/ Explorador de la API en la portada
 │   ├── About/       Sobre mí y cubo de tecnologías
 │   ├── Projects/    Tarjetas de proyectos
 │   ├── CaseStudy/ Caso de estudio y simulación de concurrencia
@@ -101,7 +94,10 @@ src/
 ├── data/            Datos del perfil (fuente única para el sitio y la API)
 └── styles/          Variables de diseño y estilos globales
 api/
-└── christian.js     Endpoint GET /api/christian
+├── christian.js     GET /api/christian
+├── experiencia.js   GET /api/experiencia
+├── proyectos.js     GET /api/proyectos
+└── [recurso].js     Error 404 para el resto de rutas
 ```
 
 ## Contacto
