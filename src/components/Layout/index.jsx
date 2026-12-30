@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import LanguageNotice from '../LanguageNotice';
 import Navbar from '../Navbar';
 import { getMeta } from '../../i18n/meta';
 import { getLang, getPage } from '../../i18n/routes';
@@ -22,6 +23,7 @@ const Layout = () => {
             <main className='main'>
                 <Outlet />
             </main>
+            <LanguageNotice />
         </>
     )
 }

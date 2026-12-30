@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { getPage, pagePath, sectionId, sectionPath } from '../../i18n/routes'
+import { rememberLanguageChoice } from '../../i18n/languageChoice'
 import { useLang } from '../../i18n/useLang'
 import './index.scss'
 
@@ -31,6 +32,10 @@ const Navbar = () => {
     }, [lang, page])
 
     const close = () => setOpen(false)
+    const switchLanguage = () => {
+        rememberLanguageChoice()
+        close()
+    }
     const current = { home: active, case: 'projects' }[page]
     const switchPath = page === 'home' && active !== 'home' ? sectionPath(otherLang, active) : pagePath(otherLang, page)
 
@@ -66,7 +71,7 @@ const Navbar = () => {
                         <NavLink className='nav-cv' to={pagePath(lang, 'cv')} onClick={close}>CV</NavLink>
                     </li>
                     <li>
-                        <Link className='nav-lang' to={switchPath} onClick={close} aria-label={nav.switchLabel} hrefLang={otherLang}>
+                        <Link className='nav-lang' to={switchPath} onClick={switchLanguage} aria-label={nav.switchLabel} hrefLang={otherLang}>
                             <span className={lang === 'es' ? 'current' : ''}>ES</span>
                             <i aria-hidden='true'>/</i>
                             <span className={lang === 'en' ? 'current' : ''}>EN</span>
