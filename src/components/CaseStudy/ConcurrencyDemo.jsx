@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
-import { scenarios } from './simulations'
+import { useEffect, useMemo, useState } from 'react'
+import { createScenarios } from './simulations'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const ConcurrencyDemo = () => {
+const ConcurrencyDemo = ({ t }) => {
+    const scenarios = useMemo(() => createScenarios(t), [t])
     const [scenarioId, setScenarioId] = useState(scenarios[0].id)
     const [safe, setSafe] = useState(false)
     const [shown, setShown] = useState(0)
@@ -46,16 +47,16 @@ const ConcurrencyDemo = () => {
     return (
         <div className='demo'>
             <div className='demo-controls'>
-                <div className='demo-options' role='group' aria-label='Escenario'>
+                <div className='demo-options' role='group' aria-label={t.escenario}>
                     {scenarios.map(({ id, nombre }) => (
                         <button key={id} type='button' aria-pressed={id === scenarioId} onClick={() => chooseScenario(id)}>
                             {nombre}
                         </button>
                     ))}
                 </div>
-                <div className='demo-options' role='group' aria-label='Protección'>
-                    <button type='button' aria-pressed={!safe} onClick={() => chooseMode(false)}>Sin protección</button>
-                    <button type='button' aria-pressed={safe} onClick={() => chooseMode(true)}>Con protección</button>
+                <div className='demo-options' role='group' aria-label={t.proteccion}>
+                    <button type='button' aria-pressed={!safe} onClick={() => chooseMode(false)}>{t.sin}</button>
+                    <button type='button' aria-pressed={safe} onClick={() => chooseMode(true)}>{t.con}</button>
                 </div>
             </div>
 
@@ -79,23 +80,23 @@ const ConcurrencyDemo = () => {
                         </li>
                     ))}
                 </ol>
-                {!started && <p className='demo-idle'>$ listo para simular</p>}
+                {!started && <p className='demo-idle'>{t.listo}</p>}
             </div>
 
             <div className='demo-footer'>
                 <button className='btn btn-primary' type='button' onClick={run} disabled={running}>
-                    {running ? 'Simulando…' : done ? 'Repetir' : 'Simular'}
+                    {running ? t.simulando : done ? t.repetir : t.simular}
                 </button>
                 <p className='demo-value'>
                     {scenario.etiqueta}: <strong className={done ? (correct ? 'good' : 'bad') : ''}>{scenario.formato(value)}</strong>
-                    <span> · correcto: {scenario.formato(scenario.esperado)}</span>
+                    <span> · {t.correcto}: {scenario.formato(scenario.esperado)}</span>
                 </p>
             </div>
 
             <p className={`demo-result ${correct ? 'good' : 'bad'}`} role='status'>
                 {done ? scenario.resultado[mode] : ''}
             </p>
-            <p className='demo-note'>Simulación en tu navegador con SQL simplificado. No se conecta al sistema real.</p>
+            <p className='demo-note'>{t.nota}</p>
         </div>
     )
 }

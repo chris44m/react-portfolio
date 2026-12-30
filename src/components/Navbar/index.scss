@@ -76,6 +76,20 @@
             content: none;
         }
     }
+
+    .nav-lang {
+        display: flex;
+        gap: 4px;
+
+        i {
+            font-style: normal;
+            color: $border;
+        }
+
+        .current {
+            color: $accent-soft;
+        }
+    }
 }
 
 .navbar-toggle {
@@ -124,6 +138,11 @@
             display: inline-block;
             margin-top: 8px;
             padding: 8px 16px;
+        }
+
+        .nav-lang {
+            display: inline-flex;
+            margin-top: 8px;
         }
     }
 }

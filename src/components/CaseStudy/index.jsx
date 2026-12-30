@@ -1,30 +1,27 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { profile } from '../../data/profile'
-import { restaurantCase } from '../../data/restaurantCase'
+import { profiles } from '../../data/profile'
+import { restaurantCases } from '../../data/restaurantCase'
+import { sectionPath } from '../../i18n/routes'
+import { useLang } from '../../i18n/useLang'
 import Architecture from './Architecture'
 import ConcurrencyDemo from './ConcurrencyDemo'
 import './index.scss'
 
-const project = profile.proyectos.find(({ caso }) => caso === '/proyectos/restaurantes')
-
 const CaseStudy = () => {
-    const { titulo, resumen, datos, contexto, roles, arquitectura, cobro, decisiones, calidad, siguiente } = restaurantCase
+    const { lang } = useLang()
+    const project = profiles[lang].proyectos.find(({ caso }) => caso)
+    const { titulo, resumen, datos, contexto, roles, arquitectura, cobro, decisiones, calidad, siguiente, pagina, demo } = restaurantCases[lang]
 
     useEffect(() => {
-        const previous = document.title
-        document.title = `${titulo} · ${profile.nombre}`
         window.scrollTo({ top: 0, behavior: 'instant' })
-        return () => {
-            document.title = previous
-        }
-    }, [titulo])
+    }, [])
 
     return (
         <article className='section case'>
             <header className='case-header'>
-                <Link className='case-back' to='/#proyectos'>← proyectos</Link>
-                <p className='case-kicker'>caso de estudio</p>
+                <Link className='case-back' to={sectionPath(lang, 'projects')}>← {pagina.volver}</Link>
+                <p className='case-kicker'>{pagina.etiqueta}</p>
                 <h1>{titulo}</h1>
                 <p className='case-summary'>{resumen}</p>
                 <dl className='case-facts'>
@@ -41,7 +38,7 @@ const CaseStudy = () => {
             </header>
 
             <section>
-                <h2 className='section-title'><span>01.</span>Contexto</h2>
+                <h2 className='section-title'><span>01.</span>{pagina.contexto}</h2>
                 {contexto.map((texto) => <p className='case-text' key={texto}>{texto}</p>)}
                 <ul className='case-grid roles'>
                     {roles.map(({ nombre, detalle }) => (
@@ -54,13 +51,13 @@ const CaseStudy = () => {
             </section>
 
             <section>
-                <h2 className='section-title'><span>02.</span>Arquitectura</h2>
-                <p className='case-text'>Toca cada pieza para ver qué hace.</p>
-                <Architecture nodes={arquitectura} />
+                <h2 className='section-title'><span>02.</span>{pagina.arquitectura}</h2>
+                <p className='case-text'>{pagina.arquitecturaAyuda}</p>
+                <Architecture nodes={arquitectura} linkLabels={pagina.enlaces} />
             </section>
 
             <section>
-                <h2 className='section-title'><span>03.</span>El reto: cobrar una mesa</h2>
+                <h2 className='section-title'><span>03.</span>{pagina.cobro}</h2>
                 <p className='case-text'>{cobro.intro}</p>
                 <div className='case-grid'>
                     {cobro.fases.map(({ titulo: fase, nota, pasos }) => (
@@ -76,13 +73,13 @@ const CaseStudy = () => {
             </section>
 
             <section>
-                <h2 className='section-title'><span>04.</span>Pruébalo</h2>
-                <p className='case-text'>¿Qué pasa si dos cobros llegan al mismo tiempo? Compara el resultado con y sin protección.</p>
-                <ConcurrencyDemo />
+                <h2 className='section-title'><span>04.</span>{pagina.demo}</h2>
+                <p className='case-text'>{pagina.demoIntro}</p>
+                <ConcurrencyDemo t={demo} />
             </section>
 
             <section>
-                <h2 className='section-title'><span>05.</span>Decisiones</h2>
+                <h2 className='section-title'><span>05.</span>{pagina.decisiones}</h2>
                 <ul className='case-grid'>
                     {decisiones.map(({ titulo: decision, detalle }) => (
                         <li key={decision}>
@@ -94,22 +91,22 @@ const CaseStudy = () => {
             </section>
 
             <section>
-                <h2 className='section-title'><span>06.</span>Calidad y próximos pasos</h2>
+                <h2 className='section-title'><span>06.</span>{pagina.calidad}</h2>
                 <div className='case-grid'>
                     <div>
-                        <h3>Cómo lo cuido</h3>
+                        <h3>{pagina.calidadTitulo}</h3>
                         <ul>{calidad.map((item) => <li key={item}>{item}</li>)}</ul>
                     </div>
                     <div>
-                        <h3>Qué sigue</h3>
+                        <h3>{pagina.siguienteTitulo}</h3>
                         <ul>{siguiente.map((item) => <li key={item}>{item}</li>)}</ul>
                     </div>
                 </div>
             </section>
 
             <footer className='case-footer'>
-                <Link className='btn btn-primary' to='/#contacto'>Conversemos</Link>
-                <Link className='btn btn-outline' to='/#proyectos'>Ver otros proyectos</Link>
+                <Link className='btn btn-primary' to={sectionPath(lang, 'contact')}>{pagina.contacto}</Link>
+                <Link className='btn btn-outline' to={sectionPath(lang, 'projects')}>{pagina.otros}</Link>
             </footer>
         </article>
     )

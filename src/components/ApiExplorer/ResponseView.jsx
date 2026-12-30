@@ -9,7 +9,7 @@ const Action = ({ texto, url }) =>
         <a className='api-action' href={url} target='_blank' rel='noreferrer'>{texto} →</a>
     )
 
-const ResponseView = ({ status, body }) => {
+const ResponseView = ({ status, body, t }) => {
     if (body.error) {
         return (
             <div className='api-error'>
@@ -39,7 +39,7 @@ const ResponseView = ({ status, body }) => {
                     <li key={empresa}>
                         <h2>{empresa}</h2>
                         <p>{cargo}</p>
-                        <small>{formatMonth(desde)} – {formatMonth(hasta)}</small>
+                        <small>{formatMonth(desde, t)} – {formatMonth(hasta, t)}</small>
                     </li>
                 ))}
             </ul>
@@ -65,11 +65,11 @@ const ResponseView = ({ status, body }) => {
             <h2>{body.titulo}</h2>
             <p>{body.rol}</p>
             <ul className='api-points'>
-                <li>{body.ubicacion}{body.disponible && <> · <span className='api-available'>Disponible</span></>}</li>
+                <li>{body.ubicacion}{body.disponible && <> · <span className='api-available'>{t.available}</span></>}</li>
                 <li>{body.stackPrincipal.join(', ')}</li>
-                <li>{body.experiencia[0].cargo} en {body.experiencia[0].empresa}</li>
+                <li>{body.experiencia[0].cargo} {t.jobAt} {body.experiencia[0].empresa}</li>
             </ul>
-            <p>Elige arriba quién eres y te muestro lo que más te interesa.</p>
+            <p>{t.hint}</p>
         </>
     )
 }

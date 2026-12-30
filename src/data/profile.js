@@ -1,3 +1,6 @@
+import { pagePath } from '../i18n/routes.js'
+import { profileEn } from './profile.en.js'
+
 export const siteUrl = 'https://react-portfolio-gamma-three.vercel.app'
 
 export const profile = {
@@ -26,6 +29,7 @@ export const profile = {
     ],
     proyectos: [
         {
+            id: 'restaurantes',
             nombre: 'Sistema de Gestión para Restaurantes',
             tipo: 'Freelance · Full Stack',
             periodo: '2025 – 2026',
@@ -33,9 +37,10 @@ export const profile = {
             destacado: 'Flujo transaccional de cierre de pedidos con actualización atómica de stock para evitar condiciones de carrera en pedidos concurrentes.',
             stack: ['ASP.NET Core', '.NET 8', 'EF Core', 'PostgreSQL', 'JWT', 'Swagger', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker'],
             repo: null,
-            caso: '/proyectos/restaurantes',
+            caso: true,
         },
         {
+            id: 'hotel',
             nombre: 'Automatización de Atención al Cliente para un Hotel',
             tipo: 'Freelance · Automatización',
             periodo: '2024',
@@ -45,6 +50,7 @@ export const profile = {
             repo: null,
         },
         {
+            id: 'hncase',
             nombre: 'HNCASE — Central de Esterilización',
             tipo: 'Proyecto personal · Full Stack',
             periodo: '2023',
@@ -54,6 +60,7 @@ export const profile = {
             repo: 'https://github.com/chris44m/HNCASE',
         },
         {
+            id: 'santa-ursula',
             nombre: 'Sistema de Reservas — Santa Ursula',
             tipo: 'Desarrollador Web',
             periodo: '2022 – 2023',
@@ -71,28 +78,45 @@ export const profile = {
     },
 }
 
-const { whatsapp, ...contactoPublico } = profile.contacto
-
-export const apiProfile = {
-    nombre: profile.nombre,
-    titulo: profile.titulo,
-    rol: profile.rol,
-    ubicacion: profile.ubicacion,
-    disponible: profile.disponible,
-    stackPrincipal: profile.stackPrincipal,
-    stack: profile.stack,
-    aprendiendo: profile.aprendiendo,
-    idiomas: profile.idiomas,
-    experiencia: profile.experiencia,
-    proyectos: profile.proyectos.map(({ nombre, tipo, periodo, descripcion, stack, repo }) => ({
-        nombre,
-        tipo,
-        periodo,
-        descripcion,
-        stack,
-        repo,
-    })),
-    contacto: contactoPublico,
-    cv: `${siteUrl}/cv`,
-    sitio: siteUrl,
+export const profiles = {
+    es: profile,
+    en: {
+        ...profile,
+        aprendiendo: profileEn.aprendiendo,
+        idiomas: profileEn.idiomas,
+        experiencia: profile.experiencia.map((job) => ({ ...job, cargo: profileEn.cargos[job.empresa] })),
+        proyectos: profile.proyectos.map((project) => ({ ...project, ...profileEn.proyectos[project.id] })),
+    },
 }
+
+const toApiProfile = (lang) => {
+    const data = profiles[lang]
+    const { whatsapp, ...contactoPublico } = data.contacto
+    return {
+        nombre: data.nombre,
+        titulo: data.titulo,
+        rol: data.rol,
+        ubicacion: data.ubicacion,
+        disponible: data.disponible,
+        stackPrincipal: data.stackPrincipal,
+        stack: data.stack,
+        aprendiendo: data.aprendiendo,
+        idiomas: data.idiomas,
+        experiencia: data.experiencia,
+        proyectos: data.proyectos.map(({ nombre, tipo, periodo, descripcion, stack, repo }) => ({
+            nombre,
+            tipo,
+            periodo,
+            descripcion,
+            stack,
+            repo,
+        })),
+        contacto: contactoPublico,
+        cv: `${siteUrl}${pagePath(lang, 'cv')}`,
+        sitio: lang === 'es' ? siteUrl : `${siteUrl}${pagePath(lang, 'home')}`,
+    }
+}
+
+export const apiProfiles = { es: toApiProfile('es'), en: toApiProfile('en') }
+
+export const apiProfile = apiProfiles.es

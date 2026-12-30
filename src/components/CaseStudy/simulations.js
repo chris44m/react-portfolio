@@ -4,90 +4,84 @@ const record = (db) => {
     return { steps, step }
 }
 
-const stockUnsafe = () => {
+const stockUnsafe = (t) => {
     const db = { stock: 10 }
     const { steps, step } = record(db)
     const readA = db.stock
-    step('a', 'SELECT stock', `lee ${readA}`)
+    step('a', 'SELECT stock', t.lee(readA))
     const readB = db.stock
-    step('b', 'SELECT stock', `también lee ${readB}`)
+    step('b', 'SELECT stock', t.tambienLee(readB))
     db.stock = readA - 3
-    step('a', `UPDATE SET stock = ${db.stock}`, `guarda ${readA} − 3`)
+    step('a', `UPDATE SET stock = ${db.stock}`, t.guarda(readA))
     db.stock = readB - 2
-    step('b', `UPDATE SET stock = ${db.stock}`, `guarda ${readB} − 2 y pisa el cambio de A`, 'bad')
+    step('b', `UPDATE SET stock = ${db.stock}`, t.pisa(readB), 'bad')
     return steps
 }
 
-const stockSafe = () => {
+const stockSafe = (t) => {
     const db = { stock: 10 }
     const { steps, step } = record(db)
     db.stock -= 3
-    step('a', 'UPDATE SET stock = stock - 3', 'la base resta y bloquea la fila')
-    step('b', 'UPDATE SET stock = stock - 2', 'espera a que A termine', 'wait')
-    step('a', 'COMMIT', 'libera la fila')
+    step('a', 'UPDATE SET stock = stock - 3', t.resta)
+    step('b', 'UPDATE SET stock = stock - 2', t.espera, 'wait')
+    step('a', 'COMMIT', t.libera)
     db.stock -= 2
-    step('b', 'UPDATE SET stock = stock - 2', 'continúa sobre el valor actual', 'good')
-    step('b', 'COMMIT', 'los dos descuentos quedaron guardados', 'good')
+    step('b', 'UPDATE SET stock = stock - 2', t.continua, 'good')
+    step('b', 'COMMIT', t.guardados, 'good')
     return steps
 }
 
-const chargeUnsafe = () => {
+const chargeUnsafe = (t) => {
     const db = { caja: 0 }
     const { steps, step } = record(db)
     const total = 45
-    step('a', 'SELECT estado', 'el pedido está abierto')
-    step('b', 'SELECT estado', 'también lo ve abierto')
+    step('a', t.select, t.abierto)
+    step('b', t.select, t.tambienAbierto)
     db.caja += total
-    step('a', `INSERT pago S/ ${total}`, 'cobra y cierra el pedido')
+    step('a', `${t.insert} S/ ${total}`, t.cobra)
     db.caja += total
-    step('b', `INSERT pago S/ ${total}`, 'cobra otra vez el mismo pedido', 'bad')
+    step('b', `${t.insert} S/ ${total}`, t.cobraOtraVez, 'bad')
     return steps
 }
 
-const chargeSafe = () => {
+const chargeSafe = (t) => {
     const db = { caja: 0 }
     const { steps, step } = record(db)
     const total = 45
-    step('a', 'SELECT estado FOR UPDATE', 'bloquea el pedido: está abierto')
-    step('b', 'SELECT estado FOR UPDATE', 'espera a que A termine', 'wait')
+    step('a', `${t.select} FOR UPDATE`, t.bloquea)
+    step('b', `${t.select} FOR UPDATE`, t.espera, 'wait')
     db.caja += total
-    step('a', `INSERT pago S/ ${total}`, 'cobra y cierra el pedido')
-    step('a', 'COMMIT', 'libera el pedido')
-    step('b', 'estado = Cerrado', 'ya estaba cobrado: se rechaza', 'good')
+    step('a', `${t.insert} S/ ${total}`, t.cobra)
+    step('a', 'COMMIT', t.libera)
+    step('b', t.cerrado, t.rechaza, 'good')
     return steps
 }
 
-export const scenarios = [
+export const createScenarios = ({ stock, cobro }) => [
     {
         id: 'stock',
-        nombre: 'Dos mesas a la vez',
-        descripcion: 'Dos mesas se cobran al mismo tiempo y usan el mismo insumo. Hay 10 unidades: la mesa A gasta 3 y la mesa B gasta 2.',
-        carriles: { a: 'Mesa A', b: 'Mesa B' },
+        nombre: stock.nombre,
+        descripcion: stock.descripcion,
+        carriles: stock.carriles,
         campo: 'stock',
-        etiqueta: 'Stock',
+        etiqueta: stock.etiqueta,
         inicial: 10,
         esperado: 5,
         formato: (value) => String(value),
-        pasos: { unsafe: stockUnsafe(), safe: stockSafe() },
-        resultado: {
-            unsafe: 'Se vendieron 5 unidades, pero el sistema solo descontó 2. El descuento de la mesa A se perdió.',
-            safe: 'Los dos descuentos se aplicaron: 10 − 3 − 2 = 5.',
-        },
+        pasos: { unsafe: stockUnsafe(stock), safe: stockSafe(stock) },
+        resultado: stock.resultado,
     },
     {
         id: 'cobro',
-        nombre: 'Doble toque en Cobrar',
-        descripcion: 'El cajero toca dos veces el botón y llegan dos solicitudes casi juntas para un mismo pedido de S/ 45.',
-        carriles: { a: 'Toque 1', b: 'Toque 2' },
+        nombre: cobro.nombre,
+        descripcion: cobro.descripcion,
+        carriles: cobro.carriles,
         campo: 'caja',
-        etiqueta: 'Caja',
+        etiqueta: cobro.etiqueta,
         inicial: 0,
         esperado: 45,
         formato: (value) => `S/ ${value}`,
-        pasos: { unsafe: chargeUnsafe(), safe: chargeSafe() },
-        resultado: {
-            unsafe: 'El pedido se cobró dos veces: la caja registra S/ 90 por una venta de S/ 45.',
-            safe: 'Se cobró una sola vez. El segundo toque encontró el pedido cerrado.',
-        },
+        pasos: { unsafe: chargeUnsafe(cobro), safe: chargeSafe(cobro) },
+        resultado: cobro.resultado,
     },
 ]

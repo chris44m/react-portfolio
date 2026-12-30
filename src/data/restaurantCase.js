@@ -1,4 +1,6 @@
-export const restaurantCase = {
+import { restaurantCaseEn } from './restaurantCase.en.js'
+
+const restaurantCaseEs = {
     titulo: 'Sistema de Gestión para Restaurantes',
     resumen: 'Mesas, cocina, caja, inventario y personal en una sola aplicación. La diseñé y desarrollé de extremo a extremo, y hoy un restaurante la usa todos los días.',
     datos: [
@@ -107,4 +109,75 @@ export const restaurantCase = {
         'Juntar y dividir cuentas.',
         'Atender a varios restaurantes desde un mismo despliegue.',
     ],
+    pagina: {
+        volver: 'proyectos',
+        etiqueta: 'caso de estudio',
+        contexto: 'Contexto',
+        arquitectura: 'Arquitectura',
+        arquitecturaAyuda: 'Toca cada pieza para ver qué hace.',
+        cobro: 'El reto: cobrar una mesa',
+        demo: 'Pruébalo',
+        demoIntro: '¿Qué pasa si dos cobros llegan al mismo tiempo? Compara el resultado con y sin protección.',
+        decisiones: 'Decisiones',
+        calidad: 'Calidad y próximos pasos',
+        calidadTitulo: 'Cómo lo cuido',
+        siguienteTitulo: 'Qué sigue',
+        contacto: 'Conversemos',
+        otros: 'Ver otros proyectos',
+        enlaces: { print: 'ticket', sunat: 'fase 2' },
+    },
+    demo: {
+        escenario: 'Escenario',
+        proteccion: 'Protección',
+        sin: 'Sin protección',
+        con: 'Con protección',
+        listo: '$ listo para simular',
+        simulando: 'Simulando…',
+        repetir: 'Repetir',
+        simular: 'Simular',
+        correcto: 'correcto',
+        nota: 'Simulación en tu navegador con SQL simplificado. No se conecta al sistema real.',
+        stock: {
+            nombre: 'Dos mesas a la vez',
+            descripcion: 'Dos mesas se cobran al mismo tiempo y usan el mismo insumo. Hay 10 unidades: la mesa A gasta 3 y la mesa B gasta 2.',
+            carriles: { a: 'Mesa A', b: 'Mesa B' },
+            etiqueta: 'Stock',
+            lee: (value) => `lee ${value}`,
+            tambienLee: (value) => `también lee ${value}`,
+            guarda: (value) => `guarda ${value} − 3`,
+            pisa: (value) => `guarda ${value} − 2 y pisa el cambio de A`,
+            resta: 'la base resta y bloquea la fila',
+            espera: 'espera a que A termine',
+            libera: 'libera la fila',
+            continua: 'continúa sobre el valor actual',
+            guardados: 'los dos descuentos quedaron guardados',
+            resultado: {
+                unsafe: 'Se vendieron 5 unidades, pero el sistema solo descontó 2. El descuento de la mesa A se perdió.',
+                safe: 'Los dos descuentos se aplicaron: 10 − 3 − 2 = 5.',
+            },
+        },
+        cobro: {
+            nombre: 'Doble toque en Cobrar',
+            descripcion: 'El cajero toca dos veces el botón y llegan dos solicitudes casi juntas para un mismo pedido de S/ 45.',
+            carriles: { a: 'Toque 1', b: 'Toque 2' },
+            etiqueta: 'Caja',
+            select: 'SELECT estado',
+            insert: 'INSERT pago',
+            cerrado: 'estado = Cerrado',
+            abierto: 'el pedido está abierto',
+            tambienAbierto: 'también lo ve abierto',
+            cobra: 'cobra y cierra el pedido',
+            cobraOtraVez: 'cobra otra vez el mismo pedido',
+            bloquea: 'bloquea el pedido: está abierto',
+            espera: 'espera a que A termine',
+            libera: 'libera el pedido',
+            rechaza: 'ya estaba cobrado: se rechaza',
+            resultado: {
+                unsafe: 'El pedido se cobró dos veces: la caja registra S/ 90 por una venta de S/ 45.',
+                safe: 'Se cobró una sola vez. El segundo toque encontró el pedido cerrado.',
+            },
+        },
+    },
 }
+
+export const restaurantCases = { es: restaurantCaseEs, en: restaurantCaseEn }

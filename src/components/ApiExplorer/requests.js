@@ -2,27 +2,21 @@ export const endpoints = [
     {
         id: 'christian',
         path: '/api/christian',
-        description: 'quién soy',
-        optionsLabel: '¿Quién me visita?',
         options: [
-            { label: 'Reclutador', query: 'para=reclutador' },
-            { label: 'Líder técnico', query: 'para=lider-tecnico' },
-            { label: 'Desarrollador', query: 'para=desarrollador' },
-            { label: 'Cliente', query: 'para=cliente' },
+            { id: 'reclutador', query: 'para=reclutador' },
+            { id: 'lider-tecnico', query: 'para=lider-tecnico' },
+            { id: 'desarrollador', query: 'para=desarrollador' },
+            { id: 'cliente', query: 'para=cliente' },
         ],
     },
     {
         id: 'experiencia',
         path: '/api/experiencia',
-        description: 'dónde trabajé',
-        optionsLabel: 'De la más reciente a la más antigua',
         options: [],
     },
     {
         id: 'proyectos',
         path: '/api/proyectos',
-        description: 'qué construí',
-        optionsLabel: 'Filtrar por tecnología',
         options: [
             { label: 'React', query: 'stack=react' },
             { label: 'PostgreSQL', query: 'stack=postgresql' },
@@ -32,24 +26,35 @@ export const endpoints = [
 ]
 
 export const attacks = [
-    { label: 'Borrar mi experiencia', method: 'DELETE', path: '/api/experiencia' },
-    { label: 'Inyectar SQL', method: 'GET', path: '/api/proyectos', query: "stack=' OR 1=1--" },
-    { label: 'Pedir mi sueldo', method: 'GET', path: '/api/sueldo' },
+    { id: 'delete', method: 'DELETE', path: '/api/experiencia' },
+    { id: 'injection', method: 'GET', path: '/api/proyectos', query: "stack=' OR 1=1--" },
+    { id: 'salary', method: 'GET', path: '/api/sueldo' },
 ]
 
-export const buildUrl = ({ path, query }) => {
-    if (!query) return path
-    const [name, value] = [query.slice(0, query.indexOf('=')), query.slice(query.indexOf('=') + 1)]
-    return `${path}?${new URLSearchParams({ [name]: value })}`
+const languageQuery = (lang) => (lang === 'es' ? [] : [['lang', lang]])
+
+const splitQuery = (query) => {
+    const index = query.indexOf('=')
+    return [query.slice(0, index), query.slice(index + 1)]
 }
 
-export const buildCurl = (request, origin) =>
-    `curl ${request.method === 'GET' ? '' : `-X ${request.method} `}"${origin}${buildUrl(request)}"`
+const queryPairs = ({ query }, lang) => [...(query ? [splitQuery(query)] : []), ...languageQuery(lang)]
 
-const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+export const describeRequest = (request, lang) => {
+    const pairs = queryPairs(request, lang).map((pair) => pair.join('='))
+    return `${request.method} ${request.path}${pairs.length ? `?${pairs.join('&')}` : ''}`
+}
 
-export const formatMonth = (value) => {
-    if (!value) return 'hoy'
+export const buildUrl = (request, lang) => {
+    const pairs = queryPairs(request, lang)
+    return pairs.length ? `${request.path}?${new URLSearchParams(pairs)}` : request.path
+}
+
+export const buildCurl = (request, lang, origin) =>
+    `curl ${request.method === 'GET' ? '' : `-X ${request.method} `}"${origin}${buildUrl(request, lang)}"`
+
+export const formatMonth = (value, { months, present }) => {
+    if (!value) return present
     const [year, month] = value.split('-')
     return `${months[Number(month) - 1]} ${year}`
 }

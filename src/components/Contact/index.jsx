@@ -4,6 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import { profile } from '../../data/profile'
+import { sectionId } from '../../i18n/routes'
+import { useLang } from '../../i18n/useLang'
 import './index.scss'
 
 const { email, linkedin, github, whatsapp } = profile.contacto
@@ -15,13 +17,8 @@ const links = [
     { icon: faWhatsapp, label: 'WhatsApp', href: whatsapp },
 ]
 
-const statusMessages = {
-    sending: 'Enviando…',
-    sent: 'Mensaje enviado. Te responderé a la brevedad.',
-    error: 'No se pudo enviar el mensaje. Inténtalo otra vez o escríbeme por correo.',
-}
-
 const Contact = () => {
+    const { lang, t: { contact } } = useLang()
     const form = useRef()
     const [status, setStatus] = useState('idle')
 
@@ -40,41 +37,41 @@ const Contact = () => {
     }
 
     return (
-        <section id='contacto' className='section contact'>
-            <h2 className='section-title'><span>03.</span>Contacto</h2>
+        <section id={sectionId(lang, 'contact')} className='section contact'>
+            <h2 className='section-title'><span>03.</span>{contact.title}</h2>
             <div className='contact-grid'>
                 <form ref={form} onSubmit={sendEmail} className='contact-form'>
                     <div className='form-row'>
                         <label>
-                            <span>Nombre</span>
+                            <span>{contact.name}</span>
                             <input type='text' name='name' required />
                         </label>
                         <label>
-                            <span>Email</span>
+                            <span>{contact.email}</span>
                             <input type='email' name='email' required />
                         </label>
                     </div>
                     <label>
-                        <span>Asunto</span>
+                        <span>{contact.subject}</span>
                         <input type='text' name='asunto' required />
                     </label>
                     <label>
-                        <span>Mensaje</span>
+                        <span>{contact.message}</span>
                         <textarea name='message' rows='6' required />
                     </label>
                     <div className='form-footer'>
                         <button type='submit' className='btn btn-primary' disabled={status === 'sending'}>
-                            Enviar mensaje
+                            {contact.submit}
                         </button>
                         <p className={`form-status ${status}`} role='status'>
-                            {statusMessages[status] ?? ''}
+                            {contact.status[status] ?? ''}
                         </p>
                     </div>
                 </form>
 
                 <aside className='contact-info'>
                     <p>
-                        ¿Tienes un proyecto o una oportunidad? Déjame un mensaje y te contestaré a la brevedad.
+                        {contact.intro}
                     </p>
                     <ul>
                         {links.map(({ icon, label, href }) => (
@@ -87,7 +84,7 @@ const Contact = () => {
                         ))}
                         <li className='contact-location'>
                             <FontAwesomeIcon icon={faLocationDot} fixedWidth />
-                            Arequipa, Perú
+                            {contact.location}
                         </li>
                     </ul>
                 </aside>

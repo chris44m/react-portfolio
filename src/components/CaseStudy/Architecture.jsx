@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-const links = [
+const buildLinks = (t) => [
     { id: 'front-api', label: 'HTTPS' },
     { id: 'api-db', label: 'EF Core' },
-    { id: 'front-print', label: 'ticket' },
-    { id: 'api-sunat', label: 'fase 2' },
+    { id: 'front-print', label: t.print },
+    { id: 'api-sunat', label: t.sunat },
 ]
 
-const Architecture = ({ nodes }) => {
+const Architecture = ({ nodes, linkLabels }) => {
     const [selected, setSelected] = useState('api')
     const node = nodes.find(({ id }) => id === selected)
 
@@ -26,7 +26,7 @@ const Architecture = ({ nodes }) => {
                         <span>{tecnologia}</span>
                     </button>
                 ))}
-                {links.map(({ id, label }) => (
+                {buildLinks(linkLabels).map(({ id, label }) => (
                     <span key={id} className={`arch-link link-${id}`} aria-hidden='true'>
                         <em>{label}</em>
                     </span>
