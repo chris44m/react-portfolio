@@ -29,7 +29,7 @@ const About = () => {
                         En WebControl Systems desarrollo y mantengo aplicaciones web, y participo en la migración de sistemas en ASP Clásico hacia .NET. Ahí optimizo consultas y procedimientos almacenados en SQL Server. Antes construí APIs e integraciones REST y SOAP en ALBIZIM, y un sistema de reservas en Santa Ursula.
                     </p>
                     <p>
-                        Como freelance diseñé y desarrollé por mi cuenta un sistema para restaurantes que hoy se usa todos los días, y automaticé la atención al cliente de un hotel con n8n. <Link to='/proyectos/restaurantes'>Ver el caso de estudio →</Link>
+                        Como freelance diseñé y desarrollé por mi cuenta un sistema para restaurantes que hoy se usa todos los días (<Link to='/proyectos/restaurantes'>ver el caso de estudio</Link>). También automaticé la atención al cliente de un hotel con n8n.
                     </p>
                     <p>
                         Me gusta entender un sistema complejo antes de tocarlo, y que los datos cuadren. Uso herramientas de IA como Claude Code y OpenCode, y reviso y valido el código que generan. Actualmente estoy terminando un curso de AWS.
