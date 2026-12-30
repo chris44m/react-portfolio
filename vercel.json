@@ -1,3 +1,10 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/proyectos/restaurantes", "destination": "/proyectos/restaurantes/index.html" },
+    { "source": "/cv", "destination": "/cv/index.html" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/projects/restaurants", "destination": "/en/projects/restaurants/index.html" },
+    { "source": "/en/cv", "destination": "/en/cv/index.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
