@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AnimatedLetters from '../AnimatedLetters'
-import Terminal from './Terminal'
+import ApiExplorer from '../ApiExplorer'
 import cvEs from '../../assets/CV_Christian_Arias_ES.pdf'
 import './index.scss'
 
@@ -40,7 +40,7 @@ const Home = () => {
                         <a className='btn btn-outline' href={cvEs} download='CV_Christian_Arias_ES.pdf'>Descargar CV</a>
                     </div>
                 </div>
-                <Terminal />
+                <ApiExplorer />
             </div>
             <ul className='hero-stack'>
                 {stack.map((item) => (

@@ -1,0 +1,323 @@
+@use '../../styles/variables' as *;
+
+.api {
+    min-width: 0;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 12px;
+    overflow: hidden;
+
+    button {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline-offset: -2px;
+    }
+}
+
+.api-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid $border;
+    font-size: 14px;
+
+    span {
+        font-family: $font-mono;
+        font-size: 12px;
+        line-height: 22px;
+        color: $success;
+    }
+}
+
+.api-endpoints {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    border-bottom: 1px solid $border;
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 8px 10px;
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+        font-family: $font-mono;
+        font-size: 14px;
+        text-align: left;
+        color: $text;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: $surface-2;
+        }
+
+        &[aria-pressed='true'] {
+            background: $accent;
+
+            b,
+            span {
+                color: $accent-pale;
+            }
+        }
+    }
+
+    b {
+        font-size: 12px;
+        color: $success;
+    }
+
+    code {
+        font-family: inherit;
+    }
+
+    span {
+        margin-left: auto;
+        font-family: $font-sans;
+        font-size: 13px;
+        color: $text-muted;
+    }
+}
+
+.api-options,
+.api-attacks {
+    padding: 12px 18px;
+
+    p {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: $text-muted;
+    }
+}
+
+.api-options {
+    min-height: 80px;
+}
+
+.api-attacks {
+    border-top: 1px solid $border;
+}
+
+.api-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+        padding: 5px 11px;
+        background: transparent;
+        border: 1px solid $border-strong;
+        border-radius: 6px;
+        font-size: 13px;
+        color: $accent-pale;
+        transition: background 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            border-color: $accent-mid;
+        }
+
+        &[aria-pressed='true'] {
+            background: $accent;
+            border-color: $accent-mid;
+            color: #fff;
+        }
+    }
+}
+
+.api-attacks .api-chips button {
+    border-style: dashed;
+
+    &[aria-pressed='true'] {
+        background: transparent;
+        border-color: $danger;
+        color: $danger;
+    }
+}
+
+.api-request {
+    padding: 9px 18px;
+    background: $bg;
+    border-top: 1px solid $border;
+    font-size: 13px;
+
+    code {
+        display: block;
+        font-family: $font-mono;
+        color: $accent-pale;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.api-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    padding: 0 18px;
+    background: $bg;
+
+    p {
+        margin: 0;
+        font-family: $font-mono;
+        font-size: 13px;
+        color: $text-muted;
+    }
+
+    .ok {
+        color: $success;
+    }
+
+    .fail {
+        color: $danger;
+    }
+}
+
+.api-views button {
+    padding: 5px 8px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    color: $text-muted;
+
+    &:hover {
+        color: $text;
+    }
+
+    &[aria-pressed='true'] {
+        border-color: $accent-mid;
+        color: $text;
+    }
+}
+
+.api-body {
+    height: 256px;
+    padding: 12px 18px 16px;
+    background: $bg;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $border-strong transparent;
+    font-size: 14px;
+    color: $text-muted;
+    transition: opacity 0.15s ease;
+
+    &.loading {
+        opacity: 0.5;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        color: $text;
+    }
+
+    p {
+        margin: 4px 0 0;
+    }
+
+    pre {
+        margin: 0;
+        font-family: $font-mono;
+        font-size: 13px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: $text;
+    }
+
+    .key {
+        color: $accent-soft;
+    }
+
+    .string {
+        color: $accent-pale;
+    }
+
+    .bool,
+    .api-available {
+        color: $success;
+    }
+}
+
+.api-line {
+    display: block;
+}
+
+.api-points {
+    margin: 10px 0;
+    padding-left: 18px;
+
+    li::marker {
+        color: $accent-mid;
+    }
+}
+
+.api-action {
+    position: sticky;
+    bottom: -16px;
+    display: block;
+    padding: 8px 0 12px;
+    background: $bg;
+    font-weight: 500;
+}
+
+.api-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li + li {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid $border;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    small {
+        font-size: 13px;
+        color: $accent-soft;
+    }
+}
+
+.api-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+
+    strong {
+        font-family: $font-mono;
+        font-size: 44px;
+        line-height: 1.2;
+        color: $danger;
+    }
+
+    p {
+        font-size: 16px;
+        color: $text;
+    }
+}
+
+@media screen and (max-width: $bp-sm) {
+    .api-options {
+        min-height: 114px;
+    }
+
+    .api-body {
+        height: 290px;
+    }
+}
